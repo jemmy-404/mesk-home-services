@@ -1,13 +1,13 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { resolvePageConfig, getActiveServices, getActiveCities } from '@/lib/prisma';
+import { resolvePageConfig, getActiveServices, getActiveCities, getActiveCustomPages } from '@/lib/prisma';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileStickyBar from '@/components/MobileStickyBar';
 import TrackingManager from '@/components/TrackingManager';
 import ServiceIcon from '@/components/ServiceIcon';
-import { Map, Compass, Sparkles, MapPin, Layers, ExternalLink, FileCode, Bot } from 'lucide-react';
+import { Map, Compass, Sparkles, MapPin, Layers, ExternalLink, FileCode, Bot, FileText } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,10 +20,11 @@ export const metadata: Metadata = {
 };
 
 export default async function SitemapPage() {
-  const [config, services, cities] = await Promise.all([
+  const [config, services, cities, customPages] = await Promise.all([
     resolvePageConfig('/sitemap'),
     getActiveServices(),
     getActiveCities(),
+    getActiveCustomPages(true),
   ]);
 
   return (
@@ -229,6 +230,30 @@ export default async function SitemapPage() {
                 ))}
               </div>
             </section>
+
+            {/* 5. الصفحات والعروض المخصصة */}
+            {customPages.length > 0 && (
+              <section className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100">
+                <h2 className="text-xl font-black text-brand-navy mb-4 flex items-center gap-2 border-r-4 border-sky-500 pr-3">
+                  <FileText className="w-5 h-5 text-sky-500" />
+                  <span>الصفحات والعروض الخاصة ({customPages.length})</span>
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-2">
+                  {customPages.map((cp) => (
+                    <Link
+                      key={cp.id}
+                      href={`/${cp.slug}`}
+                      className="p-4 rounded-2xl bg-gray-50 hover:bg-sky-50/60 border border-gray-100 hover:border-brand-blue/30 transition group block"
+                    >
+                      <span className="font-bold text-brand-navy group-hover:text-brand-blue text-sm block mb-1">
+                        {cp.title}
+                      </span>
+                      <span className="text-xs text-gray-400 font-mono" dir="ltr">/{cp.slug}</span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
 
           </div>
         </div>

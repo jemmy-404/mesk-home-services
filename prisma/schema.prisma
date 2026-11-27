@@ -119,3 +119,20 @@ model AdminUser {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
+
+model CustomPage {
+  id               Int      @id @default(autoincrement())
+  slug             String   @unique
+  title            String
+  layoutMode       String   @default("INSIDE_LAYOUT")
+  htmlContent      String   @db.LongText
+  cssContent       String?  @db.LongText
+  jsContent        String?  @db.LongText
+  metaTitle        String?
+  metaDescription  String?  @db.Text
+  includeInSitemap Boolean  @default(true)
+  enableTracking   Boolean  @default(true)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

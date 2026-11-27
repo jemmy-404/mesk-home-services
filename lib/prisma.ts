@@ -201,3 +201,36 @@ export async function resolvePageConfig(routePath: string) {
     globalSettings,
   };
 }
+
+export async function getCustomPageBySlug(slug: string) {
+  try {
+    const cleanSlug = slug.trim().toLowerCase().replace(/^\/+|\/+$/g, '');
+    if (!cleanSlug) return null;
+    const page = await prisma.customPage.findFirst({
+      where: {
+        slug: cleanSlug,
+        isActive: true,
+      },
+    });
+    return page;
+  } catch (error) {
+    console.warn('[Database] CustomPage fetch error:', (error as Error).message);
+    return null;
+  }
+}
+
+export async function getActiveCustomPages(forSitemapOnly = false) {
+  try {
+    const pages = await prisma.customPage.findMany({
+      where: {
+        isActive: true,
+        ...(forSitemapOnly ? { includeInSitemap: true } : {}),
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+    return pages;
+  } catch (error) {
+    console.warn('[Database] Active CustomPages fetch error:', (error as Error).message);
+    return [];
+  }
+}

@@ -1,14 +1,15 @@
 import { MetadataRoute } from 'next';
-import { getActiveServices, getActiveCities } from '@/lib/prisma';
+import { getActiveServices, getActiveCities, getActiveCustomPages } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://meskco.com';
 
-  const [services, cities] = await Promise.all([
+  const [services, cities, customPages] = await Promise.all([
     getActiveServices(),
     getActiveCities(),
+    getActiveCustomPages(true),
   ]);
 
   const now = new Date();
@@ -61,6 +62,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       });
     }
+  }
+
+  // 4. Custom Pages (/[slug])
+  for (const cp of customPages) {
+    routes.push({
+      url: `${baseUrl}/${cp.slug}`,
+      lastModified: cp.updatedAt || now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    });
   }
 
   return routes;

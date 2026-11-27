@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   Layers,
+  FileCode2,
 } from 'lucide-react';
 
 interface AdminLayoutProps {
@@ -62,6 +63,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     { label: 'الطلبات والعملاء', href: '/admin/leads', icon: Users },
     { label: 'إدارة الخدمات', href: '/admin/services', icon: Wrench },
     { label: 'المدن والمناطق', href: '/admin/cities', icon: MapPin },
+    { label: 'الصفحات الخاصة', href: '/admin/pages', icon: FileCode2 },
     { label: 'تخصيص الحملات (Overrides)', href: '/admin/overrides', icon: Sliders },
     { label: 'الإعدادات والربط', href: '/admin/settings', icon: Settings },
   ];
