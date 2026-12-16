@@ -73,13 +73,19 @@ export default function RootLayout({
   src="https://www.googletagmanager.com/gtm.js?id=GTM-5SJCBXJV"
   strategy="afterInteractive"
 />
-<Script id="google-tag" strategy="afterInteractive">
+<Script
+  src="https://www.googletagmanager.com/gtag/js?id=G-DTPM7C2TE4"
+  strategy="afterInteractive"
+/>
+<Script id="google-analytics" strategy="afterInteractive">
   {`
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'G-DTPM7C2TE4');
   `}
 </Script>
+
 
       </head>
       <body className="min-h-screen flex flex-col font-cairo bg-white text-brand-navy antialiased selection:bg-brand-blue/20 selection:text-brand-navy">
