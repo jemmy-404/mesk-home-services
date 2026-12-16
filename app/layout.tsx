@@ -1,3 +1,5 @@
+import Script from "next/script";
+
 import type { Metadata } from 'next';
 import './globals.css';
 
@@ -67,6 +69,18 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
           rel="stylesheet"
         />
+        <Script
+  src="https://www.googletagmanager.com/gtm.js?id=GTM-5SJCBXJV"
+  strategy="afterInteractive"
+/>
+<Script id="google-tag" strategy="afterInteractive">
+  {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  `}
+</Script>
+
       </head>
       <body className="min-h-screen flex flex-col font-cairo bg-white text-brand-navy antialiased selection:bg-brand-blue/20 selection:text-brand-navy">
         {children}
